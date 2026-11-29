@@ -89,7 +89,9 @@
   /* ---------- 계정 연동용: 고친 시각 도장 + 합치기 (2026-11-17) ----------
    * 항목(영역·프로젝트·작업·계획)마다 u = 마지막으로 고친 시각(ms). 지운 항목은 state.gone[id] = 지운 시각.
    * 설정은 state.settingsU. 두 기기 기록을 합칠 때 항목별로 더 최근 것을 남기고, 지운 뒤 다시 안 고친 항목은 뺀다. */
-  const COLS = ['areas', 'projects', 'tasks', 'plans', 'pages']; // pages = 바인더 속지(2026-11-24, 설계 10장)
+  // pages = 바인더 속지(2026-11-24). 바인더 화면은 결 요청으로 없앴지만(2026-11-29) 속지·손글씨 기록은 계정에 그대로 둠:
+  // 여기서 빼면 합칠 때 속지가 빠져 서버에서도 지워짐(되돌릴 수 없음). 기록을 지우려면 결 확인 뒤 따로
+  const COLS = ['areas', 'projects', 'tasks', 'plans', 'pages'];
   function stamp(before, after, now) {
     after.gone = after.gone || {};
     COLS.forEach(c => {
